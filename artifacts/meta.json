@@ -1,0 +1,161 @@
+{
+  "trained_at": "2026-12-14T13:14:22",
+  "threshold": 0.19,
+  "features": [
+    "rcount",
+    "gender",
+    "dialysisrenalendstage",
+    "asthma",
+    "irondef",
+    "pneum",
+    "substancedependence",
+    "psychologicaldisordermajor",
+    "depress",
+    "psychother",
+    "fibrosisandother",
+    "malnutrition",
+    "hemo",
+    "hematocrit",
+    "neutrophils",
+    "sodium",
+    "glucose",
+    "bloodureanitro",
+    "creatinine",
+    "bmi",
+    "pulse",
+    "respiration",
+    "secondarydiagnosisnonicd9",
+    "facid_A",
+    "facid_B",
+    "facid_C",
+    "facid_D",
+    "facid_E"
+  ],
+  "los_params": {
+    "iterations": 800,
+    "depth": 7,
+    "learning_rate": 0.1,
+    "l2_leaf_reg": 4
+  },
+  "stay_params": {
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "learning_rate": 0.1,
+    "subsample": 0.85,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "min_child_samples": 50
+  },
+  "metrics": {
+    "los": {
+      "MAE": 0.28523512283948704,
+      "RMSE": 0.38478384994875153,
+      "R2": 0.9729981663928183,
+      "MAPE": 0.0983668297021844,
+      "n_test": 15000
+    },
+    "stay": {
+      "recall": 0.9915987780040734,
+      "precision": 0.8964326812428078,
+      "f2": 0.9709826993069751,
+      "roc_auc": 0.996436466034576,
+      "pr_auc": 0.9899267280390603,
+      "tn": 10622,
+      "fp": 450,
+      "fn": 33,
+      "tp": 3895,
+      "n_test": 15000
+    }
+  },
+  "shap_base": {
+    "los": 4.007120872430025,
+    "stay": -4.4614253718626316
+  },
+  "areas_los_days": {
+    "Readmission history": 1.4648445120235973,
+    "Facility": 0.21637976735655928,
+    "Psychiatric conditions": 0.3732515877939578,
+    "Anemia and blood": 0.4537405596727515,
+    "Kidneys and nutrition": 0.37519728218559084,
+    "Lungs": 0.3246719658213004,
+    "Secondary diagnoses": 0.003395910747619592,
+    "Other labs and vitals": 0.5496178508974581,
+    "Gender": 0.004015572272952894
+  },
+  "areas_stay": {
+    "Readmission history": 4.913833019092068,
+    "Facility": 0.40133617481138667,
+    "Psychiatric conditions": 0.8570972092729271,
+    "Anemia and blood": 1.2412801086343945,
+    "Kidneys and nutrition": 1.3287576142690443,
+    "Lungs": 1.0215144814809825,
+    "Secondary diagnoses": 0.017392983428374576,
+    "Other labs and vitals": 2.0838364887630054,
+    "Gender": 0.013588756415513263
+  },
+  "train_los_mean": 4.00711438734839,
+  "notebook_regression": [
+    {
+      "Model": "CatBoost (tuned)",
+      "MAE": 0.2816,
+      "RMSE": 0.3838,
+      "R2": 0.9737,
+      "MAPE %": 9.71
+    },
+    {
+      "Model": "LightGBM (tuned)",
+      "MAE": 0.3057,
+      "RMSE": 0.4098,
+      "R2": 0.97,
+      "MAPE %": 10.79
+    },
+    {
+      "Model": "XGBoost (tuned)",
+      "MAE": 0.313,
+      "RMSE": 0.4114,
+      "R2": 0.9698,
+      "MAPE %": 11.1
+    },
+    {
+      "Model": "Decision Tree (tuned)",
+      "MAE": 0.4929,
+      "RMSE": 0.8109,
+      "R2": 0.8825,
+      "MAPE %": 13.45
+    },
+    {
+      "Model": "Linear Regression",
+      "MAE": 0.877,
+      "RMSE": 1.1536,
+      "R2": 0.7623,
+      "MAPE %": 32.6
+    }
+  ],
+  "notebook_classification": [
+    {
+      "Model": "LightGBM (tuned)",
+      "PR-AUC": 0.9911,
+      "ROC-AUC": 0.9969
+    },
+    {
+      "Model": "Hist Gradient Boosting (tuned)",
+      "PR-AUC": 0.9891,
+      "ROC-AUC": 0.9961
+    },
+    {
+      "Model": "Decision Tree (tuned)",
+      "PR-AUC": 0.9227,
+      "ROC-AUC": 0.9613
+    },
+    {
+      "Model": "Logistic Regression (tuned)",
+      "PR-AUC": 0.8952,
+      "ROC-AUC": 0.9399
+    }
+  ],
+  "robustness": {
+    "cv5_pr_auc": "0.991 \u00b1 0.001",
+    "pr_auc_without_rcount": 0.571,
+    "temporal_holdout_pr_auc": 0.99
+  }
+}
