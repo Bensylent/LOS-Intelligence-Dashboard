@@ -10,7 +10,7 @@ BLUE, ORANGE, AQUA, YELLOW, MAGENTA, GREEN, VIOLET, RED = (
     "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647")
 CATEGORICAL = [BLUE, ORANGE, AQUA, YELLOW, MAGENTA, GREEN, VIOLET, RED]
 
-INK, INK2, GRID, AXIS, SURFACE, PAGE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#ffffff", "#f7f7f5"
+INK, INK2, GRID, AXIS, SURFACE, PAGE = "#141a26", "#5b6475", "#edf0f4", "#c2c7d0", "#ffffff", "#f4f6fa"
 NEUTRAL = "#b9bec7"          # de-emphasised marks
 MID_GRAY = "#efefef"         # diverging midpoint
 
@@ -23,7 +23,7 @@ UP_C, DOWN_C = RED, BLUE                            # pushes stay longer / short
 SEQ_BLUE = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 DIVERGING = [[0, BLUE], [0.5, MID_GRAY], [1, RED]]
 
-FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+FONT = "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
 
 _axis = dict(gridcolor=GRID, linecolor=AXIS, zeroline=False, ticks="", automargin=True,
              tickfont=dict(color=INK2, size=11), title=dict(font=dict(color=INK2, size=12), standoff=8))
@@ -36,7 +36,7 @@ pio.templates["los"] = go.layout.Template(layout=dict(
     yaxis=dict(_axis, showline=False, showgrid=True),
     legend=dict(orientation="h", yanchor="bottom", y=1.0, xanchor="left", x=0,
                 font=dict(color=INK2, size=11), bgcolor="rgba(0,0,0,0)", title=dict(text="")),
-    hoverlabel=dict(bgcolor="white", bordercolor=GRID, font=dict(family=FONT, color=INK, size=12)),
+    hoverlabel=dict(bgcolor="white", bordercolor="#dfe3ea", font=dict(family=FONT, color=INK, size=12)),
     bargap=0.28, barcornerradius=4,
     coloraxis=dict(colorbar=dict(outlinewidth=0, thickness=10, tickfont=dict(color=INK2, size=11))),
 ))

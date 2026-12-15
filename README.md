@@ -50,6 +50,10 @@ curl -X POST http://127.0.0.1:8050/api/predict -H "Content-Type: application/jso
 
 The endpoint returns `predicted_los_days`, `overstay_probability`, `flag_overstay`, `risk_level` and `top_reasons`. Send a JSON list to score several patients in one call.
 
+## Booth slideshow
+
+`booth/LOS_Booth_Slides.html` is a standalone, full-screen slideshow for an event booth, separate from the app. It has four auto-rotating slides (the problem, the models, the impact, the live demo) and a LinkedIn QR code. Open it in any browser; it needs no internet or server. Press **F** (or double-click) for full screen, **← →** to change slide and **Space** to pause. The numbers are written into the file from the current models, so it doesn't update if you retrain.
+
 ## Project layout
 
 ```
@@ -59,7 +63,8 @@ src/core.py         Feature definitions, cleaning, scoring, SHAP explanations (s
 src/data.py         Data loaded once at start-up (admissions, stored predictions, census, replay pool)
 src/theme.py        Colours, Plotly template, layout components
 pages/*.py          One file per page
-assets/             CSS (Bootstrap and icons are bundled, so the app works offline)
+assets/             CSS, plus the bundled Bootstrap, icons and Inter font, so the app works offline
+booth/              Standalone booth slideshow (single HTML file)
 data/               LengthOfStay.csv (Microsoft synthetic hospital dataset, 100k admissions, 2012)
 models/             catboost_los.cbm, lightgbm_overstay.txt (native formats, portable across versions)
 artifacts/          meta.json (metrics, cut-off), predictions, SHAP samples

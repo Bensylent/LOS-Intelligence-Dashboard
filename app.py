@@ -29,31 +29,44 @@ app = dash.Dash(
 )
 server = app.server
 
-NAV = [
-    ("/", "Command Center", "bi-grid-1x2"),
-    ("/explorer", "Data Explorer", "bi-search"),
-    ("/live", "Live Admissions", "bi-broadcast"),
-    ("/calculator", "Risk Calculator", "bi-person-vcard"),
-    ("/batch", "Batch Scoring", "bi-cloud-arrow-up"),
-    ("/performance", "Model Performance", "bi-bullseye"),
-    ("/value", "Business Value", "bi-cash-coin"),
+NAV_SECTIONS = [
+    ("Overview", [
+        ("/", "Command Center", "bi-grid-1x2"),
+        ("/explorer", "Data Explorer", "bi-search"),
+    ]),
+    ("Real-time", [
+        ("/live", "Live Admissions", "bi-broadcast"),
+        ("/calculator", "Risk Calculator", "bi-person-vcard"),
+        ("/batch", "Batch Scoring", "bi-cloud-arrow-up"),
+    ]),
+    ("Models & impact", [
+        ("/performance", "Model Performance", "bi-bullseye"),
+        ("/value", "Business Value", "bi-cash-coin"),
+    ]),
 ]
+NAV = [item for _, items in NAV_SECTIONS for item in items]
+LINKEDIN_URL = "https://www.linkedin.com/in/benson-chiro/"
+
+
+def _nav_link(href, label, icon):
+    return dcc.Link([html.I(className=f"bi {icon}"), html.Span(label),
+                     html.Span(className="live-dot") if href == "/live" else None],
+                    href=href, className="nav-item", id=f"nav-{href.strip('/') or 'home'}")
 
 
 def sidebar():
     m = data.META["metrics"]
+    nav = []
+    for section, items in NAV_SECTIONS:
+        nav.append(html.Div(section, className="nav-section"))
+        nav.extend(_nav_link(*item) for item in items)
     return html.Aside(className="sidebar", children=[
         html.Div(className="brand", children=[
             html.Div(html.I(className="bi bi-hospital"), className="brand-mark"),
             html.Div([html.Div("LOS Intelligence", className="brand-name"),
                       html.Div("Length-of-stay analytics", className="brand-sub")]),
         ]),
-        html.Nav(className="nav-list", children=[
-            dcc.Link([html.I(className=f"bi {icon}"), html.Span(label),
-                      html.Span(className="live-dot") if href == "/live" else None],
-                     href=href, className="nav-item", id=f"nav-{href.strip('/') or 'home'}")
-            for href, label, icon in NAV
-        ]),
+        html.Nav(className="nav-list", children=nav),
         html.Div(className="model-card", children=[
             html.Div([html.Span(className="dot-ok"), "Models online"], className="model-card-title"),
             html.Div([html.Span("Stay length", className="mc-k"), html.Span("CatBoost", className="mc-v")]),
@@ -63,6 +76,8 @@ def sidebar():
             html.Div([html.Span("Flag cut-off", className="mc-k"), html.Span(f"{data.THR:.2f}", className="mc-v")]),
             html.Div(f"Trained {data.META['trained_at'][:10]} on {len(data.DF):,} admissions", className="mc-foot"),
         ]),
+        html.A([html.I(className="bi bi-linkedin"), html.Span(["Built by ", html.B("Benson Chiro")])],
+               href=LINKEDIN_URL, target="_blank", rel="noopener", className="side-link"),
     ])
 
 
